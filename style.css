@@ -188,10 +188,6 @@ body {
   width: 225px;
 }
 
-.gallery-button {
-  width: 203px;
-}
-
 .quick-buttons {
   display: flex;
   align-items: center;
@@ -308,10 +304,6 @@ body {
   .food-button,
   .drink-button {
     width: 214px;
-  }
-
-  .gallery-button {
-    width: 194px;
   }
 
   .quick-buttons {
