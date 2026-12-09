@@ -972,3 +972,28 @@
   transform-origin: 26px 22px;
   backface-visibility: visible;
 }
+
+/* Mobile only: socials above brand, booking in secondary row, contacts bottom left. */
+.home-social-mobile[hidden], .home-reserve-link[hidden] { display: none; }
+@media (max-width: 600px) {
+  .home-page .page-shell { min-height: calc(100svh - 72px); }
+  .home-social-mobile:not([hidden]) { order: -1; margin: 0 0 12px; }
+  .home-social-mobile .home-contact-icons,
+  .home-contacts--mobile .home-contact-icons {
+    grid-template-columns: repeat(3, 44px);
+    gap: 2px;
+  }
+  .home-social-mobile .home-contact-link,
+  .home-contacts--mobile .home-contact-link { width: 44px; height: 44px; }
+  .home-contacts.home-contacts--mobile {
+    order: 3;
+    align-self: flex-start;
+    grid-template-columns: max-content;
+    justify-content: start;
+    width: max-content;
+    max-width: 100%;
+    margin: auto 0 0;
+    padding-top: 22px;
+  }
+  .home-page .thefork-button .secondary-icon { color: inherit; }
+}
