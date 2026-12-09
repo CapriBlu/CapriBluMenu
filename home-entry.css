@@ -58,14 +58,17 @@
   grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
   align-items: center;
   column-gap: 12px;
+  width: max-content;
   max-width: 100%;
+  align-self: center;
   margin-bottom: 20px;
 }
 
 .home-contact-icons {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 44px));
   gap: 2px;
+  justify-items: center;
 }
 
 .home-contact-link {
@@ -76,16 +79,21 @@
   border-radius: 12px;
   color: #b7e5ff;
   text-decoration: none;
+  transition: background-color .2s, box-shadow .2s;
 }
 
 .home-contact-link svg {
   width: 27px;
   height: 27px;
   filter: drop-shadow(0 1px 3px #041327a6);
+  box-sizing: border-box;
 }
 
-.home-contact-link:hover {
-  background-color: #b7dfff26;
+@media (hover: hover) {
+  .home-contact-link:hover {
+    background-color: #b7dfff20;
+    box-shadow: inset 0 1px 0 #ffffff35, 0 0 12px #b7dfff35;
+  }
 }
 
 .home-contact-link:focus-visible,
@@ -125,7 +133,7 @@
 }
 
 .home-page .brand-logo {
-  filter: none;
+  filter: drop-shadow(0 2px 3px #04132755) drop-shadow(0 0 5px #ffffff20);
 }
 
 .home-page .brand-slider {
@@ -203,6 +211,7 @@
   font-size: 15px;
   font-weight: 600;
   white-space: nowrap;
+  transition: box-shadow .2s;
 }
 
 .home-reserve-link::before {
@@ -223,9 +232,15 @@
   border-color: #b0ffc7d9;
 }
 
+@media (hover: hover) {
+  .home-reserve-link:hover {
+    box-shadow: 0 0 14px #61e99a55;
+  }
+}
+
 .home-reserve-link svg {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
 }
 
@@ -389,6 +404,7 @@
   }
 
   .home-contact-icons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0;
   }
 
@@ -436,6 +452,8 @@
 @media (prefers-reduced-motion: reduce) {
   .discover-menu-button,
   .home-order-link,
+  .home-contact-link,
+  .home-reserve-link,
   .secondary-link {
     transition: none;
   }
@@ -465,16 +483,13 @@
 }
 
 .home-page .top-pasta {
-  width: 90px;
-  max-width: 100%;
-  height: auto;
+  width: 100%;
+  max-width: 110px;
+  height: 78px;
+  object-fit: contain;
   justify-self: center;
   animation: none;
-  filter: none;
-}
-
-.home-page .top-pasta-right {
-  width: 110px;
+  filter: drop-shadow(0 2px 3px #04132755);
 }
 
 @media (max-width: 600px) {
@@ -487,6 +502,7 @@
   .home-page .top-pasta-right {
     width: 100%;
     max-width: 72px;
+    height: clamp(42px, 13vw, 58px);
   }
 }
 
