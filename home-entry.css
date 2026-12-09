@@ -318,12 +318,17 @@
 
 @media (max-width: 600px) {
   .home-page {
-    padding: 16px 20px 44px;
+    padding: 28px 20px 44px;
     align-items: flex-start;
   }
 
+  .home-page .page-shell {
+    reading-flow: flex-visual;
+  }
+
   .home-contacts {
-    margin-bottom: 14px;
+    order: 1;
+    margin: 8px 0 0;
   }
 
   .home-language {
@@ -353,7 +358,8 @@
   }
 
   .home-entry {
-    margin-top: 31px;
+    order: 2;
+    margin-top: 22px;
   }
 
   .discover-menu-button {
