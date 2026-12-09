@@ -6,6 +6,8 @@
   const copy = {
     it: {
       order: "Ordina da asporto o a domicilio",
+      reserve: "Prenota",
+      contacts: { title: "Contatti e social", map: "Indicazioni stradali", phone: "Chiama Capri Blu", mail: "Scrivi un’email" },
       menu: "Scopri il nostro menu",
       book: "Prenota con TheFork",
       review: "Recensioni Google",
@@ -20,6 +22,8 @@
     },
     en: {
       order: "Order takeaway or delivery",
+      reserve: "Book",
+      contacts: { title: "Contact and social media", map: "Directions", phone: "Call Capri Blu", mail: "Send an email" },
       menu: "Discover our menu",
       book: "Book with TheFork",
       review: "Google reviews",
@@ -34,6 +38,8 @@
     },
     es: {
       order: "Pide para llevar o a domicilio",
+      reserve: "Reserva",
+      contacts: { title: "Contacto y redes sociales", map: "Cómo llegar", phone: "Llama a Capri Blu", mail: "Envía un correo" },
       menu: "Descubre nuestro menú",
       book: "Reserva con TheFork",
       review: "Reseñas de Google",
@@ -48,6 +54,8 @@
     },
     pt: {
       order: "Pedir para levar ou ao domicílio",
+      reserve: "Reserve",
+      contacts: { title: "Contactos e redes sociais", map: "Como chegar", phone: "Ligar para Capri Blu", mail: "Enviar um e-mail" },
       menu: "Descubra o nosso menu",
       book: "Reserve com TheFork",
       review: "Avaliações Google",
@@ -62,6 +70,8 @@
     },
     pl: {
       order: "Zamów na wynos lub z dostawą",
+      reserve: "Zarezerwuj",
+      contacts: { title: "Kontakt i media społecznościowe", map: "Wskazówki dojazdu", phone: "Zadzwoń do Capri Blu", mail: "Wyślij e-mail" },
       menu: "Odkryj nasze menu",
       book: "Zarezerwuj przez TheFork",
       review: "Opinie Google",
@@ -77,6 +87,8 @@
     },
     de: {
       order: "Zur Abholung oder Lieferung",
+      reserve: "Reservieren",
+      contacts: { title: "Kontakt und soziale Medien", map: "Anfahrt", phone: "Capri Blu anrufen", mail: "E-Mail schreiben" },
       menu: "Unsere Speisekarte",
       book: "Mit TheFork reservieren",
       review: "Google-Bewertungen",
@@ -92,6 +104,8 @@
     },
     fr: {
       order: "Commander à emporter / livraison",
+      reserve: "Réserver",
+      contacts: { title: "Contact et réseaux sociaux", map: "Itinéraire", phone: "Appeler Capri Blu", mail: "Envoyer un e-mail" },
       menu: "Découvrez notre menu",
       book: "Réserver avec TheFork",
       review: "Avis Google",
@@ -107,6 +121,8 @@
     },
     vi: {
       order: "Đặt mang đi hoặc giao tận nơi",
+      reserve: "Đặt bàn",
+      contacts: { title: "Liên hệ và mạng xã hội", map: "Chỉ đường", phone: "Gọi cho Capri Blu", mail: "Gửi email" },
       menu: "Khám phá thực đơn",
       book: "Đặt bàn qua TheFork",
       review: "Đánh giá Google",
@@ -140,6 +156,14 @@
     const boutique = document.getElementById("boutique-link");
     if (boutique) boutique.href = "./shop.html?lang=" + language;
     const text = copy[language];
+    const contacts = document.getElementById("home-contacts");
+    contacts.setAttribute("aria-label", text.contacts.title);
+    for (const link of contacts.querySelectorAll("[data-contact]")) {
+      link.setAttribute("aria-label", text.contacts[link.dataset.contact]);
+    }
+    document.getElementById("home-reserve-label").textContent = text.reserve;
+    document.getElementById("home-reserve-link").setAttribute("aria-label", text.reserve + " · WhatsApp");
+
     const order = document.getElementById("home-order-link");
     if (order) {
       const url = new URL(order.href);
