@@ -152,12 +152,63 @@
     timer,
     fade,
     hovered = false;
+  const contactLayout = matchMedia("(max-width: 600px)");
+  const contactTitles = {
+    it: "Contatti", en: "Contact", es: "Contacto", pt: "Contactos",
+    pl: "Kontakt", de: "Kontakt", fr: "Contact", vi: "Liên hệ",
+  };
+  const tableTitles = {
+    it: "Prenota un tavolo", en: "Book a table", es: "Reserva una mesa",
+    pt: "Reserve uma mesa", pl: "Zarezerwuj stolik", de: "Tisch reservieren",
+    fr: "Réserver une table", vi: "Đặt bàn",
+  };
+  const contacts = document.getElementById("home-contacts");
+  const socialNav = document.getElementById("home-social-mobile");
+  const socialIcons = contacts.querySelector(".home-social-icons");
+  const reserve = document.getElementById("home-reserve-link");
+  const brand = document.querySelector(".top-brand");
+  const shell = contacts.parentElement;
+  const contactIcons = contacts.querySelector(".home-contact-icons");
+  const booking = document.querySelector(".thefork-button");
+  const bookingLabel = document.getElementById("book-label");
+  const theforkHref = booking.getAttribute("href");
+  const theforkIcon = booking.querySelector("svg");
+  const whatsappIcon = reserve.querySelector("svg").cloneNode(true);
+  whatsappIcon.setAttribute("class", "secondary-icon");
+
+  function syncContactLayout() {
+    const mobile = contactLayout.matches;
+    const active = document.activeElement;
+    const moved = mobile !== contacts.classList.contains("home-contacts--mobile");
+    if (moved && mobile) {
+      socialNav.hidden = false;
+      socialNav.append(socialIcons);
+      shell.append(contacts);
+      theforkIcon.replaceWith(whatsappIcon);
+    } else if (moved) {
+      contacts.append(socialIcons);
+      shell.insertBefore(contacts, brand);
+      socialNav.hidden = true;
+      whatsappIcon.replaceWith(theforkIcon);
+    }
+    contacts.classList.toggle("home-contacts--mobile", mobile);
+    contacts.setAttribute("aria-label", mobile ? contactTitles[language] : copy[language].contacts.title);
+    reserve.hidden = mobile;
+    booking.setAttribute("href", mobile ? reserve.getAttribute("href") : theforkHref);
+    bookingLabel.textContent = mobile ? tableTitles[language] : copy[language].book;
+    if (moved && active === reserve && mobile) {
+      booking.focus({ preventScroll: true });
+    } else if (moved && active && active !== document.body && document.activeElement !== active && active.isConnected) {
+      active.focus({ preventScroll: true });
+    }
+  }
+  contactLayout.addEventListener("change", syncContactLayout);
+
   function render() {
     const boutique = document.getElementById("boutique-link");
     if (boutique) boutique.href = "./shop.html?lang=" + language;
     const text = copy[language];
-    const contacts = document.getElementById("home-contacts");
-    contacts.setAttribute("aria-label", text.contacts.title);
+    syncContactLayout();
     for (const link of contacts.querySelectorAll("[data-contact]")) {
       link.setAttribute("aria-label", text.contacts[link.dataset.contact]);
     }
@@ -192,7 +243,7 @@
         .querySelectorAll(".brand-slider-description li")
         .forEach((el, i) => (el.textContent = text.phrases[i]));
     }
-    document.getElementById("book-label").textContent = text.book;
+    bookingLabel.textContent = contactLayout.matches ? tableTitles[language] : text.book;
     document.getElementById("review-label").textContent = text.review;
   }
   function stop() {
