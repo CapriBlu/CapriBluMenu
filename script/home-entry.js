@@ -3,6 +3,22 @@
     panel = document.getElementById("language-panel"),
     label = document.getElementById("discover-menu-label");
   if (!trigger || !panel) return;
+  const contactsBar = document.getElementById("home-contacts");
+  const socialIcons = contactsBar?.querySelector(".home-social-icons");
+  const homeShell = contactsBar?.parentElement;
+  const mobileHome = window.matchMedia("(max-width: 600px)");
+  function placeHomeContacts() {
+    if (!contactsBar || !socialIcons || !homeShell) return;
+    if (mobileHome.matches) {
+      homeShell.prepend(socialIcons);
+      homeShell.append(contactsBar);
+    } else {
+      contactsBar.append(socialIcons);
+      homeShell.prepend(contactsBar);
+    }
+  }
+  placeHomeContacts();
+  mobileHome.addEventListener("change", placeHomeContacts);
   const copy = {
     it: {
       order: "Ordina da asporto o a domicilio",
